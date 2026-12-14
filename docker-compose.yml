@@ -1,0 +1,22 @@
+# Ticket P1-4: run the whole stack on your laptop. YOU write this file.
+#
+#   cp .env.example .env        # then edit the values; .env is git-ignored
+#   docker compose up --build
+#   ./scripts/smoke_test.sh http://localhost:8080 --full
+#
+# Four services, started in this order:
+#   db       postgres:16-alpine, data in a named volume, with a healthcheck (pg_isready)
+#   migrate  built from ./app/api, runs "alembic upgrade head" once, then exits
+#   api      built from ./app/api, starts only after migrate finished successfully
+#   web      built from ./app/frontend, published on port 8080, starts after api is healthy
+#
+# Hints:
+#   - Read POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB / ADMIN_TOKEN from .env with ${VAR}.
+#   - The API needs DATABASE_URL=postgresql+psycopg://USER:PASSWORD@db:5432/DB
+#     Why "db" and not "localhost"?
+#   - Look up depends_on with "condition:" (service_healthy, service_completed_successfully).
+#     Why is a running database not the same as a ready one?
+#   - Only "web" publishes a port. Why should db and api NOT be reachable from your laptop's network?
+#   - Set CHAOS_ENABLED: "true" on api here only (local drills). Never in production.
+
+services: {}

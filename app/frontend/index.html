@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hisaab: split trip expenses, no limits</title>
+  <meta name="description" content="Split group and trip expenses with friends. Free, no signup, no daily limits.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand">Hisaab</a>
+    <span class="tag">Free. No signup. No daily limits.</span>
+  </header>
+
+  <main id="view" aria-live="polite">
+    <p class="muted">Loading…</p>
+  </main>
+
+  <button id="feedback-btn" class="fab" type="button">Feedback</button>
+
+  <dialog id="feedback-dialog">
+    <form id="feedback-form" method="dialog">
+      <h2>Tell us what to fix</h2>
+      <p class="muted">A real person reads every message.</p>
+      <fieldset class="stars" aria-label="Rating">
+        <label><input type="radio" name="rating" value="1">1</label>
+        <label><input type="radio" name="rating" value="2">2</label>
+        <label><input type="radio" name="rating" value="3">3</label>
+        <label><input type="radio" name="rating" value="4">4</label>
+        <label><input type="radio" name="rating" value="5">5</label>
+      </fieldset>
+      <textarea name="message" rows="4" maxlength="2000" placeholder="What worked, what broke, what you wish it did" required></textarea>
+      <p class="error" id="feedback-error" hidden></p>
+      <div class="row end">
+        <button type="button" class="ghost" id="feedback-cancel">Cancel</button>
+        <button type="submit">Send</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <footer class="footer">
+    <p>Hisaab stores only group names, member names, UPI IDs you choose to add, and amounts. Anyone with a group's link can see and edit that group, so share it only with the group.</p>
+    <p class="muted" id="version">version …</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
