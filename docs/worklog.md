@@ -12,4 +12,16 @@
     - Access keys live in ~/.aws/credentials outside the repo. If anything leaks, delete the file and regenerate.
     - A budget goes in before the project starts not after first billable resource is created. 
 
-
+## 2026-12-19 . P0-6
+- Did: Ran Hisaab on my laptop without Docker: created a virtualenv, installed dependencies, ran the 16 tests, created the SQLite database with `alembic upgrade head`, and started the app with uvicorn. Clicked through every feature, then checked the probes, `/metrics` and the JSON logs. Finally pointed the app at a Postgres database that doesn't exist, to compare liveness and readiness.
+- Broke / stuck on:
+  - I was working in the Windows copy in Downloads by mistake. Cloned a fresh copy from GitHub into ~/hisaab, checked the old copies' commits were already on GitHub, then deleted them.
+  - Plain `pytest` failed with "ModuleNotFoundError: No module named 'hisaab'". Fixed it with `app/api/pytest.ini` (`pythonpath = .`), shipped through a branch and my first pull request.
+  - Deleting a branch locally didn't delete it on GitHub. Learned local vs remote branches and `git fetch --prune`.
+- Learned:
+  - A virtualenv keeps this project's Python packages separate from Ubuntu's own (`source .venv/bin/activate`).
+  - With the database unreachable, /healthz still returned 200 but /readyz returned 503.
+  - Why /healthz doesn't check the database:
+  - Liveness failing vs readiness failing in Kubernetes:
+  - Why metrics are labelled /api/groups/{group_id}:
+  - What the request ID is for:
